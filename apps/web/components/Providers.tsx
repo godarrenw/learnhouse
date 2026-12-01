@@ -34,7 +34,12 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           </PostHogProvider>
         </LHSessionProvider>
       </SessionProvider>
-      {process.env.NODE_ENV === 'development' && <ReactQueryDevtools initialIsOpen={false} />}
+      {/* --- SYSU-SAM: 默认隐藏 React Query 悬浮球，需调试时设 NEXT_PUBLIC_ENABLE_RQ_DEVTOOLS=true --- */}
+      {process.env.NODE_ENV === 'development' &&
+        process.env.NEXT_PUBLIC_ENABLE_RQ_DEVTOOLS === 'true' && (
+          <ReactQueryDevtools initialIsOpen={false} />
+        )}
+      {/* --- /SYSU-SAM --- */}
     </QueryClientProvider>
   )
 }

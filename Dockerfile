@@ -108,6 +108,9 @@ WORKDIR /app
 COPY ./docker/nginx.conf /etc/nginx/http.d/default.conf
 COPY ./apps/api/docker-entrypoint.sh /app/api/docker-entrypoint.sh
 COPY ./docker/start.sh /app/start.sh
+# --- SYSU-SAM: 内置语音讲解助教（数字人）静态页面，供 /api/v1/ext/avatar/player 站内托管 ---
+COPY ./apps/avatar-page/avatar.html /app/avatar-page/avatar.html
+# --- /SYSU-SAM ---
 RUN chmod +x /app/api/docker-entrypoint.sh /app/start.sh
 
 # PYTHONDONTWRITEBYTECODE: the image ships read-only source and gains nothing

@@ -71,6 +71,9 @@ import {
 import { FeedbackModal } from '@components/Objects/Modals/FeedbackModal'
 import { AVAILABLE_LANGUAGES } from '@/lib/languages'
 import { getOrgLogoMediaDirectory } from '@services/media/media'
+/* --- SYSU-SAM: 统一后台侧栏品牌 Logo --- */
+import SysuBrandLogo from '@components/SysuStudent/Layout/SysuBrandLogo'
+/* --- /SYSU-SAM --- */
 import { cn } from '@/lib/utils'
 import { useQuery } from '@tanstack/react-query'
 import { queryKeys } from '@/lib/query/keys'
@@ -252,19 +255,15 @@ function DashLeftMenu() {
           className={cn("flex items-center transition-opacity hover:opacity-70", isCollapsed ? "" : "space-x-3")}
           href={'/'}
         >
-          {planMeetsRequirement(plan, 'standard') && org?.logo_image ? (
-            <img
-              src={getOrgLogoMediaDirectory(org.org_uuid, org.logo_image)}
-              alt={org?.name}
-              className="h-9 w-9 object-contain rounded-lg"
-            />
-          ) : (
-            <img
-              src="/lrn-dash.svg"
-              alt="Learnhouse logo"
-              className="h-8 w-8"
-            />
-          )}
+          {/* --- SYSU-SAM: 统一后台侧栏 Logo，不再回退上游 Learnhouse 图标 --- */}
+          <SysuBrandLogo
+            logoUrl={org?.logo_image ? getOrgLogoMediaDirectory(org.org_uuid, org.logo_image) : null}
+            orgName={org?.name}
+            compact
+            inverted
+            className="h-9 w-9"
+          />
+          {/* --- /SYSU-SAM --- */}
           {!isCollapsed && (
             <div className="flex flex-col min-w-0">
               <span className="font-semibold text-sm text-white truncate">

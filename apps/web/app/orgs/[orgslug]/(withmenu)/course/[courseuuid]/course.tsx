@@ -10,7 +10,7 @@ import GeneralWrapperStyled from '@components/Objects/StyledElements/Wrappers/Ge
 import {
   getCourseThumbnailMediaDirectory,
 } from '@services/media/media'
-import { ArrowRight, Backpack, Check, File, StickyNote, Video, Square, Image as ImageIcon, Layers, BookCopy, Lock, Globe, Package, Puzzle } from 'lucide-react'
+import { ArrowRight, Backpack, Check, File, StickyNote, Video, Square, Image as ImageIcon, Layers, BookCopy, Lock, Globe, Package, Puzzle, Sparkles } from 'lucide-react'
 import { MarkdownLogo } from '@phosphor-icons/react'
 import { useOrg } from '@components/Contexts/OrgContext'
 import { CourseProvider } from '@components/Contexts/CourseContext'
@@ -32,8 +32,29 @@ import { useLHAnalytics, AnalyticsEvent } from '@services/analytics'
 import CheckinBanner from '@components/SysuCheckin/CheckinBanner'
 /* --- /SYSU-SAM --- */
 
-const CourseClient = (props: any) => {
-  const { t } = useTranslation()
+/* --- SYSU-SAM --- */
+import CourseHeroBanner, { type CourseSection, type CourseSectionSlots } from '@components/SysuStudent/Layout/CourseHeroBanner'
+import { buildCourseNavigation, findCourseRun } from '@components/SysuStudent/Layout/courseNavigation'
+import KnowledgeGraphView from '@components/SysuStudent/KnowledgeGraph/KnowledgeGraphView'
+import CaseLibraryView from '@components/SysuStudent/Cases/CaseLibraryView'
+import StudentTutorDrawer from '@components/SysuStudent/Tutor/StudentTutorDrawer'
+
+interface CourseClientProps {
+  courseuuid: string
+  orgslug: string
+  course?: any
+  serverError?: any
+  current_activity?: string
+  sectionSlots?: CourseSectionSlots
+}
+/* --- /SYSU-SAM --- */
+
+const CourseClient = (props: CourseClientProps) => {
+  const { t, i18n } = useTranslation()
+  /* --- SYSU-SAM --- */
+  const [section, setSection] = useState<CourseSection>('directory')
+  const sectionId = React.useId()
+  /* --- /SYSU-SAM --- */
   const [learnings, setLearnings] = useState<any>([])
   const [expandedChapters, setExpandedChapters] = useState<{[key: string]: boolean}>({})
   const [activeThumbnailType, setActiveThumbnailType] = useState<'image' | 'video'>('image')
@@ -337,6 +358,20 @@ const CourseClient = (props: any) => {
 
   const jsonLd = generateJsonLd()
 
+  /* --- SYSU-SAM --- */
+  const courseHref = getUriWithOrg(orgslug, `/course/${courseuuid}`)
+  const chapters = course ? buildCourseNavigation(course.chapters, course.course_uuid, courseHref, trailData) : []
+  const learningChapters = chapters.filter(chapter => chapter.activities.length > 0)
+  const lessons = learningChapters.flatMap(chapter => chapter.activities)
+  const completedLessons = lessons.filter(lesson => lesson.complete).length
+  const completedChapters = learningChapters.filter(chapter => chapter.activities.every(lesson => lesson.complete)).length
+  const started = !!course && (!!findCourseRun(trailData, course.course_uuid) || !!props.current_activity)
+  const availableLessons = lessons.filter((lesson): lesson is typeof lesson & { href: string } => !!lesson.href)
+  const resumeLesson = availableLessons.find(lesson => lesson.id === props.current_activity && !lesson.complete)
+    ?? availableLessons.find(lesson => !lesson.complete)
+    ?? availableLessons.at(-1)
+  /* --- /SYSU-SAM --- */
+
   return (
     <>
       {jsonLd && <JsonLd data={jsonLd} />}
@@ -352,12 +387,178 @@ const CourseClient = (props: any) => {
                 { label: course.name }
               ]} />
             </div>
-            <div className="pb-2 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-              <h1 className="text-3xl md:text-3xl font-bold" dir="auto">{course.name}</h1>
-              <CourseShare
+            {/* --- SYSU-SAM --- */}
+            <div className="mb-5">
+              <CourseHeroBanner
                 courseName={course.name}
-                courseUrl={getUriWithOrg(orgslug, `/course/${courseuuid}`)}
+                percentage={lessons.length ? Math.round(100 * completedLessons / lessons.length) : 0}
+                completedChapters={completedChapters}
+                totalChapters={learningChapters.length}
+                lesson={resumeLesson}
+                started={started}
+                share={<CourseShare courseName={course.name} courseUrl={courseHref} />}
+                tutorAction={
+                  <StudentTutorDrawer
+                    courseUuid={course.course_uuid}
+                    courseName={course.name}
+                    trigger={
+                      <button
+                        type="button"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-teal-200/35 bg-teal-400/15 px-3 text-sm font-medium text-teal-50 hover:bg-teal-400/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-100"
+                      >
+                        <Sparkles size={15} aria-hidden="true" />
+                        <span>{(i18n.language || i18n.resolvedLanguage || '').toLowerCase().startsWith('zh') ? '课程 AI 助教' : 'AI Tutor'}</span>
+                      </button>
+                    }
+                  />
+                }
+                section={section}
+                sectionId={sectionId}
+                onSectionChange={setSection}
               />
+            </div>
+            {/* --- /SYSU-SAM --- */}
+
+            {/* --- SYSU-SAM --- */}
+            <div id={sectionId} className="scroll-mt-24 w-full my-5 mb-10">
+              {section === 'knowledgeGraph' && (
+                props.sectionSlots?.knowledgeGraph ?? (
+                  <KnowledgeGraphView courseUuid={course.course_uuid} orgSlug={orgslug} />
+                )
+              )}
+              {section === 'engineeringCases' && (
+                props.sectionSlots?.engineeringCases ?? (
+                  <CaseLibraryView courseUuid={course.course_uuid} />
+                )
+              )}
+              <h2 hidden={section !== 'directory'} className="py-5 text-xl md:text-2xl font-bold">{t('courses.course_lessons')}</h2>
+              <div hidden={section !== 'directory'} className="bg-white shadow-md shadow-gray-300/25 outline outline-1 outline-neutral-200/40 rounded-lg overflow-hidden">
+                {/* --- /SYSU-SAM --- */}
+                {(course.chapters ?? []).map((chapter: any, idx: number) => {
+                  const isExpanded = expandedChapters[chapter.chapter_uuid] ?? (idx === 0); // Default to expanded for first chapter
+                  return (
+                    <div key={chapter.chapter_uuid || `chapter-${chapter.name}`} className="">
+                      <div
+                        className="flex items-start py-4 px-4 outline outline-1 outline-neutral-200/40 font-bold bg-neutral-50 text-neutral-600 cursor-pointer hover:bg-neutral-100 transition-colors"
+                        onClick={() => setExpandedChapters(prev => ({
+                          ...prev,
+                          [chapter.chapter_uuid]: !isExpanded
+                        }))}
+                      >
+                        {/* Chevron on the far left, vertically centered with the title */}
+                        <div className="flex flex-col justify-center me-3 pt-1">
+                          <svg
+                            className={`w-5 h-5 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </div>
+                        {/* Title and badge column */}
+                        <div className="flex flex-col items-start w-full">
+                          <div className="flex items-center flex-wrap mb-1 w-full min-w-0">
+                            {/* Numbered badge */}
+                            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-neutral-200 text-neutral-600 text-xs font-semibold me-2 border border-neutral-300 flex-shrink-0">
+                              {idx + 1}
+                            </span>
+                            <h3 className="text-lg font-bold leading-tight truncate min-w-0 sm:text-base md:text-lg" style={{lineHeight: '1.2'}}>{chapter.name}</h3>
+                            {chapter.is_locked && (
+                              <span className="ms-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-[10px] font-semibold">
+                                <Lock size={10} />
+                                {t('course.locked', 'Locked')}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center space-x-1 text-sm text-neutral-400 font-normal">
+                            <Layers size={16} className="me-1" />
+                            <span>{chapter.activities.length} {t('activities.activities')}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className={`transition-all duration-200 ${isExpanded ? 'block' : 'hidden'}`}>
+                        <div className="">
+                          {chapter.activities.map((activity: any) => {
+                            const locked = !!activity.is_locked
+                            const RowInner = (
+                              <div className="flex space-x-3 items-center">
+                                <div className="flex items-center">
+                                  {locked ? (
+                                    <div className="text-rose-400">
+                                      <Lock size={14} className="stroke-[2]" />
+                                    </div>
+                                  ) : isActivityDone(activity) ? (
+                                    <div className="relative cursor-pointer">
+                                      <Square size={16} className="stroke-[2] text-teal-600" />
+                                      <Check size={16} className="stroke-[2.5] text-teal-600 absolute top-0 start-0" />
+                                    </div>
+                                  ) : (
+                                    <div className="text-neutral-300 cursor-pointer">
+                                      <Square size={16} className="stroke-[2]" />
+                                    </div>
+                                  )}
+                                </div>
+                                <div className="flex flex-col grow">
+                                  <div className="flex items-center space-x-2 w-full">
+                                    <p className={`font-semibold transition-colors ${locked ? 'text-neutral-400' : 'text-neutral-600 group-hover:text-neutral-800'}`}>{activity.name}</p>
+                                    {locked && (
+                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-[10px] font-semibold">
+                                        <Lock size={10} />
+                                        {t('course.locked', 'Locked')}
+                                      </span>
+                                    )}
+                                    {!locked && isActivityCurrent(activity) && (
+                                      <div className="flex items-center space-x-1 text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full text-xs font-semibold animate-pulse">
+                                        <span>{t('activities.current')}</span>
+                                      </div>
+                                    )}
+                                  </div>
+                                  <div className="flex items-center space-x-1.5 mt-0.5 text-neutral-400">
+                                    {getActivityTypeIcon(activity.activity_type, activity.activity_sub_type, 10)}
+                                    <span className="text-xs font-medium">{getActivityTypeLabel(activity.activity_type, activity.activity_sub_type)}</span>
+                                  </div>
+                                </div>
+                                <div className={`transition-colors ${locked ? 'text-neutral-200' : 'text-neutral-300 group-hover:text-neutral-400 cursor-pointer'}`}>
+                                  <ArrowRight size={14} />
+                                </div>
+                              </div>
+                            )
+
+                            if (locked) {
+                              return (
+                                <div
+                                  key={activity.activity_uuid}
+                                  className="block activity-container px-4 py-4 cursor-not-allowed select-none"
+                                  title={t('course.activity_locked_hint', 'Sign in or join the right user group to unlock this.')}
+                                >
+                                  {RowInner}
+                                </div>
+                              )
+                            }
+
+                            return (
+                              <Link
+                                key={activity.activity_uuid}
+                                href={
+                                  getUriWithOrg(orgslug, '') +
+                                  `/course/${courseuuid}/activity/${activity.activity_uuid.replace('activity_', '')}`
+                                }
+                                rel="noopener noreferrer"
+                                prefetch={false}
+                                className="block group activity-container transition-all duration-200 px-4 py-4"
+                                onMouseEnter={() => handleActivityMouseEnter(activity)}
+                              >
+                                {RowInner}
+                              </Link>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
             </div>
 
             <div className="flex flex-col md:flex-row gap-8 pt-2">
@@ -560,136 +761,6 @@ const CourseClient = (props: any) => {
                 </div>
               )
             })()}
-
-            <div className="w-full my-5 mb-10">
-              <h2 className="py-5 text-xl md:text-2xl font-bold">{t('courses.course_lessons')}</h2>
-              <div className="bg-white shadow-md shadow-gray-300/25 outline outline-1 outline-neutral-200/40 rounded-lg overflow-hidden">
-                {(course.chapters ?? []).map((chapter: any, idx: number) => {
-                  const isExpanded = expandedChapters[chapter.chapter_uuid] ?? (idx === 0); // Default to expanded for first chapter
-                  return (
-                    <div key={chapter.chapter_uuid || `chapter-${chapter.name}`} className="">
-                      <div 
-                        className="flex items-start py-4 px-4 outline outline-1 outline-neutral-200/40 font-bold bg-neutral-50 text-neutral-600 cursor-pointer hover:bg-neutral-100 transition-colors"
-                        onClick={() => setExpandedChapters(prev => ({
-                          ...prev,
-                          [chapter.chapter_uuid]: !isExpanded
-                        }))}
-                      >
-                        {/* Chevron on the far left, vertically centered with the title */}
-                        <div className="flex flex-col justify-center me-3 pt-1">
-                          <svg 
-                            className={`w-5 h-5 transition-transform ${isExpanded ? 'rotate-180' : ''}`} 
-                            fill="none" 
-                            stroke="currentColor" 
-                            viewBox="0 0 24 24"
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                          </svg>
-                        </div>
-                        {/* Title and badge column */}
-                        <div className="flex flex-col items-start w-full">
-                          <div className="flex items-center flex-wrap mb-1 w-full min-w-0">
-                            {/* Numbered badge */}
-                            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-neutral-200 text-neutral-600 text-xs font-semibold me-2 border border-neutral-300 flex-shrink-0">
-                              {idx + 1}
-                            </span>
-                            <h3 className="text-lg font-bold leading-tight truncate min-w-0 sm:text-base md:text-lg" style={{lineHeight: '1.2'}}>{chapter.name}</h3>
-                            {chapter.is_locked && (
-                              <span className="ms-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-[10px] font-semibold">
-                                <Lock size={10} />
-                                {t('course.locked', 'Locked')}
-                              </span>
-                            )}
-                          </div>
-                          <div className="flex items-center space-x-1 text-sm text-neutral-400 font-normal">
-                            <Layers size={16} className="me-1" />
-                            <span>{chapter.activities.length} {t('activities.activities')}</span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={`transition-all duration-200 ${isExpanded ? 'block' : 'hidden'}`}>
-                        <div className="">
-                          {chapter.activities.map((activity: any) => {
-                            const locked = !!activity.is_locked
-                            const RowInner = (
-                              <div className="flex space-x-3 items-center">
-                                <div className="flex items-center">
-                                  {locked ? (
-                                    <div className="text-rose-400">
-                                      <Lock size={14} className="stroke-[2]" />
-                                    </div>
-                                  ) : isActivityDone(activity) ? (
-                                    <div className="relative cursor-pointer">
-                                      <Square size={16} className="stroke-[2] text-teal-600" />
-                                      <Check size={16} className="stroke-[2.5] text-teal-600 absolute top-0 start-0" />
-                                    </div>
-                                  ) : (
-                                    <div className="text-neutral-300 cursor-pointer">
-                                      <Square size={16} className="stroke-[2]" />
-                                    </div>
-                                  )}
-                                </div>
-                                <div className="flex flex-col grow">
-                                  <div className="flex items-center space-x-2 w-full">
-                                    <p className={`font-semibold transition-colors ${locked ? 'text-neutral-400' : 'text-neutral-600 group-hover:text-neutral-800'}`}>{activity.name}</p>
-                                    {locked && (
-                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-[10px] font-semibold">
-                                        <Lock size={10} />
-                                        {t('course.locked', 'Locked')}
-                                      </span>
-                                    )}
-                                    {!locked && isActivityCurrent(activity) && (
-                                      <div className="flex items-center space-x-1 text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full text-xs font-semibold animate-pulse">
-                                        <span>{t('activities.current')}</span>
-                                      </div>
-                                    )}
-                                  </div>
-                                  <div className="flex items-center space-x-1.5 mt-0.5 text-neutral-400">
-                                    {getActivityTypeIcon(activity.activity_type, activity.activity_sub_type, 10)}
-                                    <span className="text-xs font-medium">{getActivityTypeLabel(activity.activity_type, activity.activity_sub_type)}</span>
-                                  </div>
-                                </div>
-                                <div className={`transition-colors ${locked ? 'text-neutral-200' : 'text-neutral-300 group-hover:text-neutral-400 cursor-pointer'}`}>
-                                  <ArrowRight size={14} />
-                                </div>
-                              </div>
-                            )
-
-                            if (locked) {
-                              return (
-                                <div
-                                  key={activity.activity_uuid}
-                                  className="block activity-container px-4 py-4 cursor-not-allowed select-none"
-                                  title={t('course.activity_locked_hint', 'Sign in or join the right user group to unlock this.')}
-                                >
-                                  {RowInner}
-                                </div>
-                              )
-                            }
-
-                            return (
-                              <Link
-                                key={activity.activity_uuid}
-                                href={
-                                  getUriWithOrg(orgslug, '') +
-                                  `/course/${courseuuid}/activity/${activity.activity_uuid.replace('activity_', '')}`
-                                }
-                                rel="noopener noreferrer"
-                                prefetch={false}
-                                className="block group activity-container transition-all duration-200 px-4 py-4"
-                                onMouseEnter={() => handleActivityMouseEnter(activity)}
-                              >
-                                {RowInner}
-                              </Link>
-                            )
-                          })}
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
 
             {/* Community Section */}
             <Suspense fallback={<div className="animate-pulse h-48 bg-gray-100 rounded-lg mt-4" />}>

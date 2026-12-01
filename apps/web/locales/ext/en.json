@@ -59,6 +59,26 @@
     "checkin": {
       "description": "Open a class check-in with a projected QR code and passcode",
       "keywords": "check-in,checkin,attendance,roll call,qr"
+    },
+    "tutor": {
+      "description": "Course RAG knowledge index and student AI tutor insights",
+      "keywords": "ai tutor,rag,qa,knowledge base,tutor"
+    },
+    "knowledge": {
+      "description": "Knowledge graph, prerequisites, and knowledge point export",
+      "keywords": "knowledge graph,concepts,prerequisites,export"
+    },
+    "course_sync": {
+      "description": "Preview and sync chapters from a Git course repo or ZIP archive",
+      "keywords": "git sync,course sync,zip,import"
+    },
+    "cases": {
+      "description": "Engineering AI case library, datasets, and notebook links",
+      "keywords": "case library,datasets,notebook,manufacturing,cases"
+    },
+    "analytics": {
+      "description": "Self-hosted learning analytics dashboard and Feishu sync",
+      "keywords": "analytics,dashboard,feishu,bitable,metrics"
     }
   },
   "common": {
@@ -507,6 +527,26 @@
         "rate_limited": "Too fast — wait a second and try again.",
         "unknown": "Check-in failed. Please try again."
       }
+    },
+    "tutor": {
+      "title": "AI Course Tutor",
+      "description": "Rebuild the course RAG index and review student questions & feedback"
+    },
+    "knowledge": {
+      "title": "Knowledge Graph",
+      "description": "Manage structured knowledge points, prerequisites, and export reports"
+    },
+    "course_sync": {
+      "title": "Git Course Sync",
+      "description": "Preview and sync course chapters/activities from Git repos or ZIP packages"
+    },
+    "cases": {
+      "title": "Case Library",
+      "description": "Manage engineering AI teaching cases, datasets, repos, and notebooks"
+    },
+    "analytics": {
+      "title": "Learning Analytics",
+      "description": "Monitor engagement, completion, at-risk learners, and Feishu sync"
     }
   },
   "campus_media": {

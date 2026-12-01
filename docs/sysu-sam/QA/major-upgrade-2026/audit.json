@@ -1,0 +1,346 @@
+[
+  {
+    "name": "01-teacher-tools-overview-desktop",
+    "url": "http://localhost:3008/dash/tools",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/01-teacher-tools-overview-desktop.png",
+    "finalUrl": "http://localhost:3008/dash/tools",
+    "title": "LearnHouse Dashboard",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "先进智造实验室 OSS 搜索 ⌘K 首页 课程 作业 Library 社区 播客 面板 Playgrounds 教学工具 用户 组织 开发者 分析 Other 语言 帮助 admin user1@example.local 教学工具 教学工具 选择一个工具开始 全部工具 内容工具 扩展自检 学情 作业工具 上课签到 课程 AI 助教 知识图谱 Git 课程同步 工程案例库 学情驾驶舱 内容工具 Markdown 整课导入导出、给页面加虚拟助教、邀请码二维码。 进入 扩展自",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {}
+  },
+  {
+    "name": "01-teacher-tools-overview-mobile",
+    "url": "http://localhost:3008/dash/tools",
+    "mobile": true,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/01-teacher-tools-overview-mobile.png",
+    "finalUrl": "http://localhost:3008/dash/tools",
+    "title": "LearnHouse Dashboard",
+    "scrollWidth": 375,
+    "innerWidth": 390,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "教学工具 教学工具 选择一个工具开始 全部工具 内容工具 扩展自检 学情 作业工具 上课签到 课程 AI 助教 知识图谱 Git 课程同步 工程案例库 学情驾驶舱 内容工具 Markdown 整课导入导出、给页面加虚拟助教、邀请码二维码。 进入 扩展自检 调用后端 /ext/health，确认教学工具的前后端扩展点已经打通。 进入 学情 成绩册、缺交名单、学习进度与课程体检，四件事一个页面看完。 进入 作业工具 AI 出题、随堂测、查重、学期复用、内容页版本回滚",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {}
+  },
+  {
+    "name": "02-teacher-tutor",
+    "url": "http://localhost:3008/dash/tools/tutor",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/02-teacher-tutor.png",
+    "finalUrl": "http://localhost:3008/dash/tools/tutor",
+    "title": "LearnHouse Dashboard",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "先进智造实验室 OSS 搜索 ⌘K 首页 课程 作业 Library 社区 播客 面板 Playgrounds 教学工具 用户 组织 开发者 分析 Other 语言 帮助 admin user1@example.local 教学工具 课程 AI 助教 课程 AI 助教 维护课程 RAG 知识库，查看学生高频提问与答疑反馈 课程 【测试】QA 小测翻卡手机 电脑维修从入门到精通 制造系统自动化技术（含数字化） AI-Driven Advanced Manufacturing 全",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {
+      "selectedCourse": {
+        "v": "course_323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+        "t": "【测试】QA 小测翻卡手机"
+      }
+    }
+  },
+  {
+    "name": "03-teacher-knowledge",
+    "url": "http://localhost:3008/dash/tools/knowledge",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/03-teacher-knowledge.png",
+    "finalUrl": "http://localhost:3008/dash/tools/knowledge",
+    "title": "LearnHouse Dashboard",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "先进智造实验室 OSS 搜索 ⌘K 首页 课程 作业 Library 社区 播客 面板 Playgrounds 教学工具 用户 组织 开发者 分析 Other 语言 帮助 admin user1@example.local 教学工具 知识图谱 知识图谱 构建课程知识点网络与先修关系，一键导出交付说明文档 课程 【测试】QA 小测翻卡手机 电脑维修从入门到精通 制造系统自动化技术（含数字化） AI-Driven Advanced Manufacturing 全部工具 内容工具 ",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {
+      "selectedCourse": {
+        "v": "course_323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+        "t": "【测试】QA 小测翻卡手机"
+      }
+    }
+  },
+  {
+    "name": "04-teacher-course-sync",
+    "url": "http://localhost:3008/dash/tools/course-sync",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/04-teacher-course-sync.png",
+    "finalUrl": "http://localhost:3008/dash/tools/course-sync",
+    "title": "LearnHouse Dashboard",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "先进智造实验室 OSS 搜索 ⌘K 首页 课程 作业 Library 社区 播客 面板 Playgrounds 教学工具 用户 组织 开发者 分析 Other 语言 帮助 admin user1@example.local 教学工具 Git 课程同步 Git 课程同步 对接课程 Git 仓库或 ZIP 包，树形预览后一键同步章节与活动 课程 【测试】QA 小测翻卡手机 电脑维修从入门到精通 制造系统自动化技术（含数字化） AI-Driven Advanced Manufact",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {
+      "selectedCourse": {
+        "v": "course_323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+        "t": "【测试】QA 小测翻卡手机"
+      }
+    }
+  },
+  {
+    "name": "05-teacher-cases",
+    "url": "http://localhost:3008/dash/tools/cases",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/05-teacher-cases.png",
+    "finalUrl": "http://localhost:3008/dash/tools/cases",
+    "title": "LearnHouse Dashboard",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "先进智造实验室 OSS 搜索 ⌘K 首页 课程 作业 Library 社区 播客 面板 Playgrounds 教学工具 用户 组织 开发者 分析 Other 语言 帮助 admin user1@example.local 教学工具 工程案例库 工程案例库 管理制造业 AI 教学案例、数据集、代码仓与在线实验入口 课程 【测试】QA 小测翻卡手机 电脑维修从入门到精通 制造系统自动化技术（含数字化） AI-Driven Advanced Manufacturing 全部工具 ",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {
+      "selectedCourse": {
+        "v": "course_323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+        "t": "【测试】QA 小测翻卡手机"
+      }
+    }
+  },
+  {
+    "name": "06-teacher-analytics",
+    "url": "http://localhost:3008/dash/tools/analytics",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/06-teacher-analytics.png",
+    "finalUrl": "http://localhost:3008/dash/tools/analytics",
+    "title": "LearnHouse Dashboard",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "先进智造实验室 OSS 搜索 ⌘K 首页 课程 作业 Library 社区 播客 面板 Playgrounds 教学工具 用户 组织 开发者 分析 Other 语言 帮助 admin user1@example.local 教学工具 学情驾驶舱 学情驾驶舱 实时查看课程活跃度、完成率、预警学生，并联动飞书同步与通知 课程 【测试】QA 小测翻卡手机 电脑维修从入门到精通 制造系统自动化技术（含数字化） AI-Driven Advanced Manufacturing 全部工具",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {
+      "selectedCourse": {
+        "v": "course_323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+        "t": "【测试】QA 小测翻卡手机"
+      }
+    }
+  },
+  {
+    "name": "07-teacher-content-avatar",
+    "url": "http://localhost:3008/dash/tools/content",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/07-teacher-content-avatar.png",
+    "finalUrl": "http://localhost:3008/dash/tools/content",
+    "title": "LearnHouse Dashboard",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "先进智造实验室 OSS 搜索 ⌘K 首页 课程 作业 Library 社区 播客 面板 Playgrounds 教学工具 用户 组织 开发者 分析 Other 语言 帮助 admin user1@example.local 教学工具 内容工具 内容工具 Markdown 整课导入导出、给页面加虚拟助教、邀请码二维码。 课程 【测试】QA 小测翻卡手机 电脑维修从入门到精通 制造系统自动化技术（含数字化） AI-Driven Advanced Manufacturing 全部工",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {
+      "selectedCourse": {
+        "v": "course_323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+        "t": "【测试】QA 小测翻卡手机"
+      }
+    }
+  },
+  {
+    "name": "08-avatar-player",
+    "url": "http://localhost:9008/api/v1/ext/avatar/player#j=eyJ0aXRsZSI6IuinhuinieajgOafpea1i-ivlSIsImxpbmVzIjpbeyJ0ZXh0Ijoi5ZCM5a2m5Lus5aW977yM5qyi6L-O5p2l5Yiw5YWI6L-b5pm66YCg5a2m5aCC44CCIiwicGF1c2UiOjB9XX0",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/08-avatar-player.png",
+    "finalUrl": "http://localhost:9008/api/v1/ext/avatar/player#j=eyJ0aXRsZSI6IuinhuinieajgOafpea1i-ivlSIsImxpbmVzIjpbeyJ0ZXh0Ijoi5ZCM5a2m5Lus5aW977yM5qyi6L-O5p2l5Yiw5YWI6L-b5pm66YCg5a2m5aCC44CCIiwicGF1c2UiOjB9XX0",
+    "title": "视觉检查测试 · 先进智造学堂虚拟助教",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "先进智造学堂 视觉检查测试 正在检测语音…点一下开始讲解 同学们好，欢迎来到先进智造学堂。 开始讲解 重播 语速 1.0 首次播放需要你点一下按钮，这是浏览器对自动播放的限制。声音由云端合成，每句开头可能要等一小会儿；网络不通时会自动改用本机语音，本机也没有中文语音就切到无声字幕模式。",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {}
+  },
+  {
+    "name": "09-student-course-home-desktop",
+    "url": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/09-student-course-home-desktop.png",
+    "finalUrl": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+    "title": "【测试】QA 小测翻卡手机 — 先进智造实验室",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "课程 Library 播客 社区 Playgrounds 开启您的下一次学习之旅 开始输入以搜索可用内容 Yizhangzhu 用户 user2@example.local 课程 【测试】QA 小测翻卡手机 Sun Yat-sen University · Advanced Manufacturing Academy 【测试】QA 小测翻卡手机 分享课程 0 / 1 chapters complete 0% Start first lesson Course o",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {}
+  },
+  {
+    "name": "09-student-course-home-mobile",
+    "url": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+    "mobile": true,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/09-student-course-home-mobile.png",
+    "finalUrl": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+    "title": "【测试】QA 小测翻卡手机 — 先进智造实验室",
+    "scrollWidth": 375,
+    "innerWidth": 390,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "开启您的下一次学习之旅 开始输入以搜索可用内容 课程 Library 播客 社区 Playgrounds Yizhangzhu 用户 user2@example.local 课程 【测试】QA 小测翻卡手机 Sun Yat-sen University · Advanced Manufacturing Academy 【测试】QA 小测翻卡手机 分享课程 0 / 1 chapters complete 0% Start first lesson Course ",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {}
+  },
+  {
+    "name": "10-student-knowledge-graph",
+    "url": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/10-student-knowledge-graph.png",
+    "finalUrl": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+    "title": "【测试】QA 小测翻卡手机 — 先进智造实验室",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "课程 Library 播客 社区 Playgrounds 开启您的下一次学习之旅 开始输入以搜索可用内容 Yizhangzhu 用户 user2@example.local 课程 【测试】QA 小测翻卡手机 Sun Yat-sen University · Advanced Manufacturing Academy 【测试】QA 小测翻卡手机 分享课程 0 / 1 chapters complete 0% Start first lesson Course o",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {
+      "clicked": "knowledgeGraph"
+    }
+  },
+  {
+    "name": "11-student-cases",
+    "url": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/11-student-cases.png",
+    "finalUrl": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+    "title": "【测试】QA 小测翻卡手机 — 先进智造实验室",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "课程 Library 播客 社区 Playgrounds 开启您的下一次学习之旅 开始输入以搜索可用内容 Yizhangzhu 用户 user2@example.local 课程 【测试】QA 小测翻卡手机 Sun Yat-sen University · Advanced Manufacturing Academy 【测试】QA 小测翻卡手机 分享课程 0 / 1 chapters complete 0% Start first lesson Course o",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {
+      "clicked": "cases"
+    }
+  },
+  {
+    "name": "12-student-tutor-drawer",
+    "url": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/12-student-tutor-drawer.png",
+    "finalUrl": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31",
+    "title": "【测试】QA 小测翻卡手机 — 先进智造实验室",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "课程 Library 播客 社区 Playgrounds 开启您的下一次学习之旅 开始输入以搜索可用内容 Yizhangzhu 用户 user2@example.local 课程 【测试】QA 小测翻卡手机 Sun Yat-sen University · Advanced Manufacturing Academy 【测试】QA 小测翻卡手机 分享课程 0 / 1 chapters complete 0% Start first lesson Course o",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {
+      "openedTutor": true
+    }
+  },
+  {
+    "name": "13-student-activity-desktop",
+    "url": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31/activity/1e2d0563-c023-40bf-a428-7cd6b70fa169",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/13-student-activity-desktop.png",
+    "finalUrl": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31/activity/1e2d0563-c023-40bf-a428-7cd6b70fa169",
+    "title": "QA 组件测试页 — 【测试】QA 小测翻卡手机 Course",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "课程 Library 播客 社区 Playgrounds 开启您的下一次学习之旅 开始输入以搜索可用内容 Yizhangzhu 用户 user2@example.local 课程 【测试】QA 小测翻卡手机 QA 组件测试页 课程 【测试】QA 小测翻卡手机 分享 1 章 1 : QA 章节 QA 组件测试页 admin admin 创建于 2026年9月21日 • 最后更新 2 个月前 咨询 AI 章 专注模式 QA 组件测试页 三张连续翻卡 提示框 图片",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {}
+  },
+  {
+    "name": "13-student-activity-mobile",
+    "url": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31/activity/1e2d0563-c023-40bf-a428-7cd6b70fa169",
+    "mobile": true,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/13-student-activity-mobile.png",
+    "finalUrl": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31/activity/1e2d0563-c023-40bf-a428-7cd6b70fa169",
+    "title": "QA 组件测试页 — 【测试】QA 小测翻卡手机 Course",
+    "scrollWidth": 375,
+    "innerWidth": 390,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "开启您的下一次学习之旅 开始输入以搜索可用内容 课程 Library 播客 社区 Playgrounds Yizhangzhu 用户 user2@example.local 课程 【测试】QA 小测翻卡手机 QA 组件测试页 Course outline Previous Course outline Next 课程 【测试】QA 小测翻卡手机 章 1/1 0/2 章 1 : QA 章节 QA 组件测试页 admin admin 创建于 2026年9月21",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {}
+  },
+  {
+    "name": "14-student-mobile-drawer",
+    "url": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31/activity/1e2d0563-c023-40bf-a428-7cd6b70fa169",
+    "mobile": true,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/14-student-mobile-drawer.png",
+    "finalUrl": "http://localhost:3008/course/323cf31f-1fed-4c09-a421-ab1d2fce5b31/activity/1e2d0563-c023-40bf-a428-7cd6b70fa169",
+    "title": "QA 组件测试页 — 【测试】QA 小测翻卡手机 Course",
+    "scrollWidth": 375,
+    "innerWidth": 390,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "开启您的下一次学习之旅 开始输入以搜索可用内容 课程 Library 播客 社区 Playgrounds Yizhangzhu 用户 user2@example.local 课程 【测试】QA 小测翻卡手机 QA 组件测试页 Course outline Previous Course outline Next 课程 【测试】QA 小测翻卡手机 章 1/1 0/2 章 1 : QA 章节 QA 组件测试页 admin admin 创建于 2026年9月21",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {
+      "openedMobileDrawer": false
+    }
+  },
+  {
+    "name": "15-student-rbac-blocked",
+    "url": "http://localhost:3008/dash/tools/analytics",
+    "mobile": false,
+    "status": 200,
+    "shotPath": "/Volumes/D/code/learnhouse/docs/sysu-sam/QA/major-upgrade-2026/15-student-rbac-blocked.png",
+    "finalUrl": "http://localhost:3008/dash/tools/analytics",
+    "title": "LearnHouse Dashboard",
+    "scrollWidth": 1425,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "rawI18nKeys": [],
+    "bodyTextSample": "You don't have access to this PERMISSION Your account doesn't have permission for this page or action. If you think it should, an admin for your organization can grant access. Home Sign out Show technical details",
+    "consoleErrors": [],
+    "failedRequests": [],
+    "extra": {}
+  }
+]

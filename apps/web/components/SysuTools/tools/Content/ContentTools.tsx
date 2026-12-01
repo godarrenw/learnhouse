@@ -17,6 +17,7 @@ import {
   FileArchive,
   Info,
   Link2,
+  Play,
   QrCode,
   Upload,
 } from 'lucide-react'
@@ -26,6 +27,7 @@ import { useTranslation } from 'react-i18next'
 import { useLHSession } from '@components/Contexts/LHSessionContext'
 import { useOrg } from '@components/Contexts/OrgContext'
 import LearnHouseSpinner from '@components/Objects/Loaders/LearnHouseSpinner'
+import { getAPIUrl } from '@services/config/config'
 import { getCourseMetadata } from '@services/courses/courses'
 import {
   AvatarAppendResult,
@@ -36,6 +38,7 @@ import {
   getAvatarConfig,
   importCourseMarkdown,
 } from '@services/ext/content'
+import { RequestBodyWithAuthHeader, errorHandling } from '@services/utils/ts/requests'
 import { getExtConfig } from '@components/SysuTools/shared'
 import { queryKeys } from '@/lib/query/keys'
 import { cn } from '@/lib/utils'
@@ -45,6 +48,7 @@ import type { SysuToolProps } from '../../types'
 type TabKey = 'import' | 'export' | 'avatar' | 'about'
 
 const MAX_ZIP_MB = 50
+const AVATAR_PLAYER_PATH = '/api/v1/ext/avatar/player'
 
 /** 课程 uuid 在库里带 `course_` 前缀，但取课程结构的那个接口自己会补，得先剥掉。 */
 function bareCourseUuid(uuid: string) {
@@ -393,7 +397,8 @@ function ExportPanel({ courseUuid }: { courseUuid?: string }) {
 // ------------------------------------------------------------ 虚拟助教
 
 function AvatarPanel({ courseUuid }: { courseUuid?: string }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const zh = (i18n.resolvedLanguage ?? i18n.language)?.startsWith('zh')
   const org = useOrg() as any
   const session = useLHSession() as any
   const access_token = session?.data?.tokens?.access_token
@@ -403,18 +408,35 @@ function AvatarPanel({ courseUuid }: { courseUuid?: string }) {
   const [title, setTitle] = React.useState('')
   const [script, setScript] = React.useState('')
   const [busy, setBusy] = React.useState(false)
+  const [previewBusy, setPreviewBusy] = React.useState(false)
+  const [preview, setPreview] = React.useState<{
+    url: string
+    key: string
+  } | null>(null)
   const [result, setResult] = React.useState<AvatarAppendResult | null>(null)
 
-  // 页面地址：先看组织配置的 ext 段（前端只能读到这一层），读不到再问后端 ——
-  // 后端还会往下回退到环境变量和内置默认值，那两层前端看不见。
-  const configuredUrl = getExtConfig(org, 'avatar_page_url', '')
-  const { data: config } = useQuery({
+  const configuredUrl = getExtConfig<unknown>(org, 'avatar_page_url', '')
+  const orgPageUrl = typeof configuredUrl === 'string' ? configuredUrl.trim() : ''
+  const { data: config, isLoading: configLoading, isError: configFailed } = useQuery({
     queryKey: queryKeys.ext.content.avatarConfig(orgId ?? 0),
     queryFn: () => getAvatarConfig(orgId as number, access_token),
-    enabled: !configuredUrl && !!orgId && !!access_token,
+    enabled: !orgPageUrl && !!orgId && !!access_token,
     staleTime: 5 * 60_000,
   })
-  const avatarPageUrl = configuredUrl || config?.page_url || ''
+  const externalPageUrl = orgPageUrl || (config?.source === 'org_config' ? config.page_url : '')
+  const avatarPageUrl = externalPageUrl || AVATAR_PLAYER_PATH
+  const previewKey = JSON.stringify([courseUuid, orgId, script, title, avatarPageUrl])
+  const canBuild = !!orgId && !!access_token && !!script.trim() && !configLoading
+
+  function avatarPayload() {
+    return {
+      script,
+      title: title.trim() || undefined,
+      // The append API validates absolute URLs. Resolve the built-in player
+      // against the web origin so the student iframe can use same-origin CSP.
+      page_url: externalPageUrl || new URL(AVATAR_PLAYER_PATH, window.location.origin).href,
+    }
+  }
 
   const { data: meta, isFetching: metaLoading } = useQuery({
     queryKey: queryKeys.ext.content.courseTree(courseUuid ?? ''),
@@ -451,10 +473,35 @@ function AvatarPanel({ courseUuid }: { courseUuid?: string }) {
     setPrevCourseUuid(courseUuid)
     setActivityUuid('')
     setResult(null)
+    setPreview(null)
+  }
+
+  async function handlePreview() {
+    if (!canBuild || previewBusy || busy) return
+    setPreview(null)
+    setPreviewBusy(true)
+    try {
+      const response = await fetch(
+        `${getAPIUrl()}ext/avatar/preview?org_id=${orgId}`,
+        RequestBodyWithAuthHeader('POST', avatarPayload(), null, access_token)
+      )
+      const { embed_url } = await errorHandling(response)
+      setPreview({ url: embed_url, key: previewKey })
+    } catch (error) {
+      toast.error(
+        error instanceof Error && error.message
+          ? error.message
+          : t('ext.tools.content.avatar.preview_failed', {
+              defaultValue: zh ? '无法生成预览' : 'Could not generate preview',
+            })
+      )
+    } finally {
+      setPreviewBusy(false)
+    }
   }
 
   async function handleAppend() {
-    if (!activityUuid || !script.trim() || !orgId) return
+    if (!activityUuid || !orgId || !canBuild || busy || previewBusy) return
     setBusy(true)
     const toastId = toast.loading(
       t('ext.tools.content.avatar.running', { defaultValue: '正在生成并追加…' })
@@ -463,7 +510,7 @@ function AvatarPanel({ courseUuid }: { courseUuid?: string }) {
       const res = await appendAvatarToPage(
         activityUuid,
         orgId,
-        { script, title: title.trim() || undefined },
+        avatarPayload(),
         access_token
       )
       if (res.success) {
@@ -583,25 +630,66 @@ function AvatarPanel({ courseUuid }: { courseUuid?: string }) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
-          <div className="text-xs text-gray-400 min-w-0 truncate">
-            {avatarPageUrl
+          <div className="text-xs text-gray-500 min-w-0 truncate">
+            {configLoading
+              ? t('ext.common.loading', { defaultValue: '正在加载…' })
+              : externalPageUrl
               ? t('ext.tools.content.avatar.page_url', {
                   defaultValue: '页面地址：{{url}}',
-                  url: avatarPageUrl,
+                  url: externalPageUrl,
                 })
-              : ''}
+              : t('ext.tools.content.avatar.built_in_player', {
+                  defaultValue: zh
+                    ? '使用站内内置播放器（{{url}}）'
+                    : 'Using the built-in player ({{url}})',
+                  url: AVATAR_PLAYER_PATH,
+                })}
+            {configFailed && !externalPageUrl ? (
+              <div>
+                {t('ext.tools.content.avatar.config_unavailable', {
+                  defaultValue: zh ? '暂时无法读取组织的播放器配置' : 'Could not load the organization player settings',
+                })}
+              </div>
+            ) : null}
           </div>
-          <button
-            type="button"
-            onClick={handleAppend}
-            disabled={busy || !activityUuid || !script.trim()}
-            data-testid="sysu-content-avatar-run"
-            className="flex items-center gap-1.5 h-9 px-4 bg-gray-900 text-white hover:bg-gray-800 disabled:opacity-40 rounded-md text-sm font-semibold transition-all cursor-pointer"
-          >
-            {busy ? <LearnHouseSpinner size={16} /> : <Bot className="w-4 h-4" />}
-            <span>{t('ext.tools.content.avatar.run', { defaultValue: '追加到页面末尾' })}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePreview}
+              disabled={!canBuild || previewBusy || busy}
+              data-testid="sysu-content-avatar-preview"
+              className="flex items-center gap-1.5 h-9 px-4 border border-gray-200 hover:bg-gray-50 disabled:opacity-40 rounded-md text-sm font-semibold transition-all cursor-pointer"
+            >
+              {previewBusy ? <LearnHouseSpinner size={16} /> : <Play className="w-4 h-4" />}
+              <span>
+                {t('ext.tools.content.avatar.preview_before_append', {
+                  defaultValue: zh ? '添加前在线试听/预览' : 'Listen and preview before adding',
+                })}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={handleAppend}
+              disabled={busy || previewBusy || !activityUuid || !canBuild}
+              data-testid="sysu-content-avatar-run"
+              className="flex items-center gap-1.5 h-9 px-4 bg-gray-900 text-white hover:bg-gray-800 disabled:opacity-40 rounded-md text-sm font-semibold transition-all cursor-pointer"
+            >
+              {busy ? <LearnHouseSpinner size={16} /> : <Bot className="w-4 h-4" />}
+              <span>{t('ext.tools.content.avatar.run', { defaultValue: '追加到页面末尾' })}</span>
+            </button>
+          </div>
         </div>
+
+        {preview?.key === previewKey ? (
+          <iframe
+            src={preview.url}
+            title={t('ext.tools.content.avatar.preview_frame', {
+              defaultValue: zh ? '虚拟助教试听' : 'Virtual teaching assistant preview',
+            })}
+            data-testid="sysu-content-avatar-preview-player"
+            className="mt-4 h-[560px] w-full rounded-lg border border-gray-200"
+          />
+        ) : null}
       </Card>
 
       {result ? (
