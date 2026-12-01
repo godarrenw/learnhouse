@@ -15,7 +15,7 @@ interface MobileChapterDrawerProps {
 
 export default function MobileChapterDrawer({ chapters, currentId, finishHref }: MobileChapterDrawerProps) {
   const { t, i18n } = useTranslation()
-  const zh = (i18n.resolvedLanguage || i18n.language || '').startsWith('zh')
+  const zh = (i18n.language || i18n.resolvedLanguage || '').toLowerCase().startsWith('zh')
   const label = zh ? '课程目录' : 'Course outline'
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)

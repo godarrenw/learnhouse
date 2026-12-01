@@ -33,7 +33,7 @@ SUBMODULES: Sequence[Union[str, Tuple[str, str]]] = [
     ("assign_attachments", "/assign-attachments"),
     "media_sign",
     ("tutor", "/tutor"),
-    ("knowledge", "/knowledge"),
+    "knowledge",
     ("course_sync", "/course-sync"),
     ("cases", "/cases"),
     ("analytics", "/analytics"),

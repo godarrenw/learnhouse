@@ -164,7 +164,7 @@ function DashboardResults({
 
 export default function AnalyticsDashboardTool({ courseUuid }: SysuToolProps) {
   const { i18n } = useTranslation()
-  const locale = (i18n.resolvedLanguage ?? i18n.language ?? 'en').replaceAll('_', '-')
+  const locale = (i18n.language || i18n.resolvedLanguage || 'en').replaceAll('_', '-')
   const copy = locale.toLowerCase().startsWith('zh') ? chinese : english
   const org = useOrg()
   const session = useLHSession()

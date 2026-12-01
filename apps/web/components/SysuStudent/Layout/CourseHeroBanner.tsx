@@ -30,7 +30,7 @@ export default function CourseHeroBanner({
   section, sectionId, onSectionChange,
 }: CourseHeroBannerProps) {
   const { t, i18n } = useTranslation()
-  const zh = (i18n.resolvedLanguage || i18n.language || '').startsWith('zh')
+  const zh = (i18n.language || i18n.resolvedLanguage || '').toLowerCase().startsWith('zh')
   const sections = [
     { id: 'directory', label: zh ? '课程目录' : 'Course outline' },
     { id: 'knowledgeGraph', label: zh ? '知识图谱' : 'Knowledge graph' },

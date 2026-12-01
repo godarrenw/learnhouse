@@ -168,7 +168,7 @@ function TutorChat({
         <button
           type="button"
           aria-label={text('open')}
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-40 inline-flex min-h-12 items-center gap-2 rounded-full bg-teal-950 px-4 text-sm font-semibold text-teal-50 shadow-lg shadow-teal-950/25 hover:bg-teal-800 focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 sm:bottom-6 sm:end-6"
+          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] end-4 z-40 inline-flex min-h-12 items-center gap-2 rounded-full bg-teal-950 px-4 text-sm font-semibold text-teal-50 shadow-lg shadow-teal-950/25 hover:bg-teal-800 focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 lg:bottom-6 lg:end-6"
         >
           <MessagesSquare size={19} aria-hidden />
           <span className="hidden sm:inline">{text('title')}</span>

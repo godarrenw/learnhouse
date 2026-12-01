@@ -4,7 +4,7 @@ import zh from '@/locales/ext/tutor.zh.json'
 
 export function useTutorTranslation() {
   const { t, i18n } = useTranslation()
-  const language = i18n.resolvedLanguage?.startsWith('zh') ? 'zh' : 'en'
+  const language = (i18n.language || i18n.resolvedLanguage || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'
   const bundle = language === 'zh' ? zh : en
   return {
     language,

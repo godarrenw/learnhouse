@@ -7,7 +7,7 @@ export type CaseLabels = typeof en
 
 export function useCaseLabels(): CaseLabels {
   const { i18n } = useTranslation()
-  return (i18n.resolvedLanguage ?? i18n.language ?? '').startsWith('zh') ? zh : en
+  return (i18n.language || i18n.resolvedLanguage || '').toLowerCase().startsWith('zh') ? zh : en
 }
 
 export function industryLabel(industry: string, labels: CaseLabels) {
