@@ -97,7 +97,7 @@ replace_app() {
   # replacement container exists. --no-deps also keeps Compose from starting nginx.
   dc "$ROOT" "$override" rm -sf ssr-fwd &&
     dc "$ROOT" "$override" up -d --no-deps --pull never "$@" &&
-    dc "$ROOT" "$override" up -d --no-deps --pull never ssr-fwd
+    dc "$ROOT" "$override" up -d --pull never ssr-fwd
 }
 
 restore() {
