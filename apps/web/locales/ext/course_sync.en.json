@@ -1,0 +1,39 @@
+{
+  "title": "Git course sync",
+  "description": "Preview course repository files and choose what to sync to this course.",
+  "zip": "Upload course ZIP",
+  "git": "Pull Git repository",
+  "zip_file": "Course ZIP file (up to 50 MB)",
+  "repo_url": "Public HTTPS repository URL",
+  "branch": "Branch (blank uses the default branch)",
+  "subdir": "Course subdirectory (optional)",
+  "preview": "Generate preview",
+  "previewing": "Generating preview…",
+  "plan": "Sync preview",
+  "empty": "The course package has no importable files.",
+  "ignored": "Files outside the import scope ({{count}})",
+  "target": "Target chapter",
+  "target_hint": "After a rename, sync checks for existing activities in the new chapter.",
+  "selected": "{{count}} selected",
+  "publish": "Publish synced activities immediately",
+  "draft": "Selected activities will be saved as drafts.",
+  "apply": "Run sync",
+  "applying": "Syncing…",
+  "result": "Sync result",
+  "summary": "Created {{chapters}} chapters and {{created}} activities, updated {{updated}}, skipped {{skipped}}.",
+  "course_required": "Choose a course first.",
+  "actions": { "create": "Create", "update": "Update", "skip": "Skip" },
+  "categories": {
+    "pdf": "Slide PDF",
+    "knowledge": "Knowledge page",
+    "html": "Interactive HTML demo",
+    "avatar": "Avatar script",
+    "assignment": "Assignment draft"
+  },
+  "reasons": {
+    "unchanged": "Content is unchanged. Select to change its publication state.",
+    "ambiguous": "Duplicate chapters or activities, or an activity shared across chapters",
+    "incompatible": "The existing activity is a different type",
+    "duplicate": "Multiple files target the same activity. Select one or change its target chapter."
+  }
+}

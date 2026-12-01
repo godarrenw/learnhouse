@@ -1,0 +1,39 @@
+{
+  "title": "Git 课程同步",
+  "description": "预览课程仓库里的文件，选中要导入的内容后同步到当前课程。",
+  "zip": "上传课程包 ZIP",
+  "git": "Git 仓库拉取",
+  "zip_file": "课程 ZIP 文件（最大 50 MB）",
+  "repo_url": "公开 HTTPS 仓库地址",
+  "branch": "分支（留空用默认分支）",
+  "subdir": "课程所在子目录（可选）",
+  "preview": "生成预览",
+  "previewing": "正在生成预览…",
+  "plan": "同步预览",
+  "empty": "课程包里没有可同步的文件。",
+  "ignored": "未导入的文件（{{count}}）",
+  "target": "目标章节",
+  "target_hint": "改名后，执行时将按新章节名重新检查新增和更新状态。",
+  "selected": "已选 {{count}} 项",
+  "publish": "同步后立即发布",
+  "draft": "所选活动将保存为草稿。",
+  "apply": "执行同步",
+  "applying": "正在同步…",
+  "result": "同步结果",
+  "summary": "新建 {{chapters}} 个章节，新增 {{created}} 项，更新 {{updated}} 项，跳过 {{skipped}} 项。",
+  "course_required": "请先选择课程。",
+  "actions": { "create": "新增", "update": "更新", "skip": "跳过" },
+  "categories": {
+    "pdf": "课件 PDF",
+    "knowledge": "知识点页",
+    "html": "交互 HTML 演示",
+    "avatar": "数字人讲稿",
+    "assignment": "作业草案"
+  },
+  "reasons": {
+    "unchanged": "内容未变，可勾选以调整发布状态",
+    "ambiguous": "存在同名章节、同名活动或多章共用活动",
+    "incompatible": "同名活动类型不同",
+    "duplicate": "多个文件指向同一活动，请选择其中一个或修改目标章节"
+  }
+}
