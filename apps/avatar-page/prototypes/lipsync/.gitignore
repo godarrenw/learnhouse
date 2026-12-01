@@ -1,0 +1,4 @@
+# build.py / capture.py 的产物
+avatar.lipsync.html
+__pycache__/
+shots/run.webm
