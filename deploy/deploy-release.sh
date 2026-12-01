@@ -80,7 +80,14 @@ install_config() {
 }
 
 reload_nginx() {
-  "$DOCKER" exec "$NGINX" nginx -t && "$DOCKER" exec "$NGINX" nginx -s reload
+  "$DOCKER" exec "$NGINX" nginx -t || return 1
+  local waited=0
+  while ! "$DOCKER" exec "$NGINX" test -s /run/nginx.pid 2>/dev/null; do
+    [ "$waited" -ge 15 ] && break
+    sleep 1
+    waited=$((waited + 1))
+  done
+  "$DOCKER" exec "$NGINX" nginx -s reload
 }
 
 replace_app() {
