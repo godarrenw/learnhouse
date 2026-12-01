@@ -47,6 +47,12 @@ import { useDirection } from '@hooks/useDirection'
 import { formatDate } from '@/lib/format'
 import { useLHAnalytics, AnalyticsEvent } from '@services/analytics'
 
+/* --- SYSU-SAM --- */
+import MobileChapterDrawer from '@components/SysuStudent/Layout/MobileChapterDrawer'
+import { buildCourseNavigation } from '@components/SysuStudent/Layout/courseNavigation'
+import { SysuStudentActivitySlot, type SysuStudentActivityContext } from '@components/SysuStudent/Layout/SysuStudentActivitySlot'
+/* --- /SYSU-SAM --- */
+
 const ReactConfetti = dynamic(() => import('react-confetti'), { ssr: false })
 
 // Lazy load heavy components
@@ -133,6 +139,9 @@ interface ActivityClientProps {
   orgslug: string
   activity: any | null
   course: any | null
+  /* --- SYSU-SAM --- */
+  activitySlot?: React.ComponentType<SysuStudentActivityContext>
+  /* --- /SYSU-SAM --- */
 }
 
 interface ActivityActionsProps {
@@ -538,6 +547,11 @@ function ActivityClient(props: ActivityClientProps) {
     )
   }
 
+  /* --- SYSU-SAM --- */
+  const showMobileNavigation = !!activity?.published && activity.content?.paid_access !== false && currentIndex >= 0
+  const courseHref = getUriWithOrg(orgslug, `/course/${courseuuid}`)
+  /* --- /SYSU-SAM --- */
+
   return (
     <>
       <CourseProvider courseuuid={course?.course_uuid} initialCourseStructure={course}>
@@ -809,6 +823,16 @@ function ActivityClient(props: ActivityClientProps) {
                         { label: displayName }
                       ]} />
                     </div>
+                    {/* --- SYSU-SAM --- */}
+                    {showMobileNavigation && (
+                      <MobileChapterDrawer
+                        key={activityid}
+                        chapters={buildCourseNavigation(course.chapters, course.course_uuid, courseHref, trailData)}
+                        currentId={activityid.replace(/^activity_/, '')}
+                        finishHref={`${courseHref}/activity/end`}
+                      />
+                    )}
+                    {/* --- /SYSU-SAM --- */}
                     <div className="space-y-3 sm:space-y-4 activity-info-section relative" style={{ zIndex: 'var(--z-content)' }}>
                         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
                           <div className="flex space-x-4 sm:space-x-6 items-center">
@@ -1017,13 +1041,15 @@ function ActivityClient(props: ActivityClientProps) {
                       {/* Activity Actions below the content box */}
                       {activity && activity.published == true && activity.content.paid_access != false && (
                         <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center mt-4 w-full gap-2 sm:gap-0">
-                          <div className="order-1 sm:order-none">
+                          {/* --- SYSU-SAM --- */}
+                          <div className={`order-1 sm:order-none ${showMobileNavigation ? 'hidden lg:block' : ''}`}>
                             <PreviousActivityButton
                               course={course}
                               currentActivityId={activity.id}
                               orgslug={orgslug}
                             />
                           </div>
+                          {/* --- /SYSU-SAM --- */}
                           <div className="flex items-center justify-between sm:justify-end space-x-2 order-2 sm:order-none">
                             <ActivityActions
                               activity={activity}
@@ -1034,23 +1060,31 @@ function ActivityClient(props: ActivityClientProps) {
                               showNavigation={false}
                               trailData={trailData}
                             />
-                            <NextActivityButton
-                              course={course}
-                              currentActivityId={activity.id}
-                              orgslug={orgslug}
-                            />
+                            {/* --- SYSU-SAM --- */}
+                            <div className={showMobileNavigation ? 'hidden lg:contents' : 'contents'}>
+                              <NextActivityButton
+                                course={course}
+                                currentActivityId={activity.id}
+                                orgslug={orgslug}
+                              />
+                            </div>
+                            {/* --- /SYSU-SAM --- */}
                           </div>
                         </div>
                       )}
 
                       {/* Fixed Activity Secondary Bar */}
                       {activity && activity.published == true && activity.content.paid_access != false && (
-                        <FixedActivitySecondaryBar
-                          course={course}
-                          currentActivityId={activityid}
-                          orgslug={orgslug}
-                          activity={activity}
-                        />
+                        /* --- SYSU-SAM --- */
+                        <div className={showMobileNavigation ? 'hidden lg:contents' : 'contents'}>
+                          <FixedActivitySecondaryBar
+                            course={course}
+                            currentActivityId={activityid}
+                            orgslug={orgslug}
+                            activity={activity}
+                          />
+                        </div>
+                        /* --- /SYSU-SAM --- */
                       )}
                       
                       <div style={{ height: '100px' }}></div>
@@ -1063,6 +1097,17 @@ function ActivityClient(props: ActivityClientProps) {
           </AIChatBotProvider>
         </Suspense>
         </AssignmentDirtyTasksProvider>
+        {/* --- SYSU-SAM --- */}
+        {activity?.published && activity.content?.paid_access !== false && session?.status === 'authenticated' && (
+          <SysuStudentActivitySlot
+            component={props.activitySlot}
+            orgSlug={orgslug}
+            courseUuid={course.course_uuid}
+            courseName={course.name}
+            activityUuid={activity.activity_uuid}
+          />
+        )}
+        {/* --- /SYSU-SAM --- */}
       </CourseProvider>
     </>
   )
