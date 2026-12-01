@@ -16,7 +16,7 @@ import {
   ThumbsUp,
   X,
 } from 'lucide-react'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
@@ -39,6 +39,8 @@ interface TutorProps {
   courseUuid: string
   activityUuid?: string
   courseName?: string
+  /** 自定义内联触发按钮；传入后不再渲染右下角悬浮球 */
+  trigger?: ReactNode
 }
 
 const MODES = [
@@ -73,6 +75,7 @@ function TutorChat({
   courseUuid,
   activityUuid,
   courseName,
+  trigger,
   token,
   userKey,
 }: TutorProps & {
@@ -165,14 +168,16 @@ function TutorChat({
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <button
-          type="button"
-          aria-label={text('open')}
-          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] end-4 z-40 inline-flex min-h-12 items-center gap-2 rounded-full bg-teal-950 px-4 text-sm font-semibold text-teal-50 shadow-lg shadow-teal-950/25 hover:bg-teal-800 focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 lg:bottom-6 lg:end-6"
-        >
-          <MessagesSquare size={19} aria-hidden />
-          <span className="hidden sm:inline">{text('title')}</span>
-        </button>
+        {trigger ?? (
+          <button
+            type="button"
+            aria-label={text('open')}
+            className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] end-4 z-40 inline-flex min-h-11 items-center gap-2 rounded-full bg-teal-950 px-3.5 text-sm font-semibold text-teal-50 shadow-lg shadow-teal-950/25 hover:bg-teal-800 focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 lg:bottom-6 lg:end-6"
+          >
+            <MessagesSquare size={18} aria-hidden />
+            <span className="hidden sm:inline">{text('title')}</span>
+          </button>
+        )}
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[var(--z-modal-backdrop,50)] bg-slate-950/30" />

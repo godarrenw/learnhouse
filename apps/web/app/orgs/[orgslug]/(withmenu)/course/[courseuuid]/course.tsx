@@ -10,7 +10,7 @@ import GeneralWrapperStyled from '@components/Objects/StyledElements/Wrappers/Ge
 import {
   getCourseThumbnailMediaDirectory,
 } from '@services/media/media'
-import { ArrowRight, Backpack, Check, File, StickyNote, Video, Square, Image as ImageIcon, Layers, BookCopy, Lock, Globe, Package, Puzzle } from 'lucide-react'
+import { ArrowRight, Backpack, Check, File, StickyNote, Video, Square, Image as ImageIcon, Layers, BookCopy, Lock, Globe, Package, Puzzle, Sparkles } from 'lucide-react'
 import { MarkdownLogo } from '@phosphor-icons/react'
 import { useOrg } from '@components/Contexts/OrgContext'
 import { CourseProvider } from '@components/Contexts/CourseContext'
@@ -397,6 +397,21 @@ const CourseClient = (props: CourseClientProps) => {
                 lesson={resumeLesson}
                 started={started}
                 share={<CourseShare courseName={course.name} courseUrl={courseHref} />}
+                tutorAction={
+                  <StudentTutorDrawer
+                    courseUuid={course.course_uuid}
+                    courseName={course.name}
+                    trigger={
+                      <button
+                        type="button"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-teal-200/35 bg-teal-400/15 px-3 text-sm font-medium text-teal-50 hover:bg-teal-400/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-100"
+                      >
+                        <Sparkles size={15} aria-hidden="true" />
+                        <span>{(i18n.language || i18n.resolvedLanguage || '').toLowerCase().startsWith('zh') ? '课程 AI 助教' : 'AI Tutor'}</span>
+                      </button>
+                    }
+                  />
+                }
                 section={section}
                 sectionId={sectionId}
                 onSectionChange={setSection}
@@ -757,10 +772,6 @@ const CourseClient = (props: CourseClientProps) => {
           {isMobile && (
             <CourseActionsMobile courseuuid={courseuuid} orgslug={orgslug} course={course} trailData={trailData} />
           )}
-
-          {/* --- SYSU-SAM: 课程级 RAG AI 助教 --- */}
-          <StudentTutorDrawer courseUuid={course.course_uuid} courseName={course.name} />
-          {/* --- /SYSU-SAM --- */}
         </>
       )}
     </>

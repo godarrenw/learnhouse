@@ -10,6 +10,9 @@ import { fetchRAGChatSessions, RAGChatSession } from '@services/ai/ai'
 import { HeaderProfileBox } from '@components/Security/HeaderProfileBox'
 import MenuLinks from './OrgMenuLinks'
 import { getOrgLogoMediaDirectory } from '@services/media/media'
+/* --- SYSU-SAM: 统一品牌 Logo（含破图自动回退） --- */
+import SysuBrandLogo from '@components/SysuStudent/Layout/SysuBrandLogo'
+/* --- /SYSU-SAM --- */
 import { useLHSession } from '@components/Contexts/LHSessionContext'
 import { useOrg } from '@components/Contexts/OrgContext'
 import { SearchBar } from '@components/Objects/Search/SearchBar'
@@ -156,16 +159,13 @@ export const OrgMenu = (props: any) => {
             <div className="logo flex md:w-auto w-full justify-center">
               <Link href={getUriWithOrg(orgslug, '/')}>
                 <div className="flex w-auto h-9 rounded-md items-center m-auto py-1 justify-center">
-                  {org?.logo_image ? (
-                    <img
-                      src={`${getOrgLogoMediaDirectory(org.org_uuid, org?.logo_image)}`}
-                      alt="Learnhouse"
-                      style={{ width: 'auto', height: '100%' }}
-                      className="rounded-md"
-                    />
-                  ) : (
-                    <LearnHouseLogo logoFilter={colors.logoFilter} />
-                  )}
+                  {/* --- SYSU-SAM: 统一替换为先进智造学堂 Logo 与优雅回退 --- */}
+                  <SysuBrandLogo
+                    logoUrl={org?.logo_image ? getOrgLogoMediaDirectory(org.org_uuid, org.logo_image) : null}
+                    orgName={org?.name}
+                    inverted={Boolean(primaryColor)}
+                  />
+                  {/* --- /SYSU-SAM --- */}
                 </div>
               </Link>
             </div>

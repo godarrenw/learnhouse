@@ -20,13 +20,14 @@ interface CourseHeroBannerProps {
   lesson?: { href: string; name: string }
   started: boolean
   share: ReactNode
+  tutorAction?: ReactNode
   section: CourseSection
   sectionId: string
   onSectionChange: (_section: CourseSection) => void
 }
 
 export default function CourseHeroBanner({
-  courseName, percentage, completedChapters, totalChapters, lesson, started, share,
+  courseName, percentage, completedChapters, totalChapters, lesson, started, share, tutorAction,
   section, sectionId, onSectionChange,
 }: CourseHeroBannerProps) {
   const { t, i18n } = useTranslation()
@@ -77,7 +78,7 @@ export default function CourseHeroBanner({
           )}
         </div>
       </div>
-      <nav aria-label={zh ? '课程栏目' : 'Course sections'} className="flex gap-1 overflow-x-auto rounded-b-2xl border-t border-white/15 bg-slate-950/20 px-3 py-2 sm:px-7">
+      <nav aria-label={zh ? '课程栏目' : 'Course sections'} className="flex items-center gap-1 overflow-x-auto rounded-b-2xl border-t border-white/15 bg-slate-950/20 px-3 py-2 sm:px-7">
         {sections.map(({ id, label }) => (
           <button
             key={id}
@@ -90,6 +91,7 @@ export default function CourseHeroBanner({
             {label}
           </button>
         ))}
+        {tutorAction && <div className="ms-auto shrink-0 ps-2">{tutorAction}</div>}
       </nav>
     </section>
   )
