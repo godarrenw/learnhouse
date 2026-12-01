@@ -13,7 +13,19 @@
  * 详见 `docs/sysu-sam/EXT_TOOLS.md`。
  */
 import { lazy } from 'react'
-import { Activity, ClipboardPen, FileText, GraduationCap, LayoutGrid, UserCheck } from 'lucide-react'
+import {
+  Activity,
+  BarChart3,
+  Bot,
+  Briefcase,
+  ClipboardPen,
+  FileText,
+  GitBranch,
+  GraduationCap,
+  LayoutGrid,
+  Network,
+  UserCheck,
+} from 'lucide-react'
 
 import type { SysuTool, SysuToolRole } from './types'
 
@@ -69,6 +81,51 @@ export const SYSU_TOOLS: SysuTool[] = [
     descKey: 'ext.tools.checkin.description',
     icon: UserCheck,
     component: lazy(() => import('./tools/checkin/CheckinTool')),
+    minRole: 'instructor',
+    courseScoped: true,
+  },
+  {
+    key: 'tutor',
+    titleKey: 'ext.tools.tutor.title',
+    descKey: 'ext.tools.tutor.description',
+    icon: Bot,
+    component: lazy(() => import('./tools/Tutor/TutorTool')),
+    minRole: 'instructor',
+    courseScoped: true,
+  },
+  {
+    key: 'knowledge',
+    titleKey: 'ext.tools.knowledge.title',
+    descKey: 'ext.tools.knowledge.description',
+    icon: Network,
+    component: lazy(() => import('./tools/Knowledge/KnowledgeTool')),
+    minRole: 'instructor',
+    courseScoped: true,
+  },
+  {
+    key: 'course-sync',
+    titleKey: 'ext.tools.course_sync.title',
+    descKey: 'ext.tools.course_sync.description',
+    icon: GitBranch,
+    component: lazy(() => import('./tools/CourseSync/CourseSyncTool')),
+    minRole: 'instructor',
+    courseScoped: true,
+  },
+  {
+    key: 'cases',
+    titleKey: 'ext.tools.cases.title',
+    descKey: 'ext.tools.cases.description',
+    icon: Briefcase,
+    component: lazy(() => import('./tools/Cases/CasesTool')),
+    minRole: 'instructor',
+    courseScoped: true,
+  },
+  {
+    key: 'analytics',
+    titleKey: 'ext.tools.analytics.title',
+    descKey: 'ext.tools.analytics.description',
+    icon: BarChart3,
+    component: lazy(() => import('./tools/Analytics/AnalyticsDashboardTool')),
     minRole: 'instructor',
     courseScoped: true,
   },

@@ -272,13 +272,13 @@ def _chapter_metadata(files):
         display_titles = meta.get("titles", {})
         if not isinstance(display_titles, dict):
             raise SyncError(f"Invalid activity titles: {path}")
-        for field, key, directory, default_title in MANIFEST_ASSETS:
-            if not meta.get(field):
+        for asset_field, key, directory, default_title in MANIFEST_ASSETS:
+            if not meta.get(asset_field):
                 continue
-            value = meta[field]
+            value = meta[asset_field]
             source = _source_reference(path.parent, value) if isinstance(value, str) else None
             if source is None or source.parts[0] != directory:
-                raise SyncError(f"Invalid {field} path in chapter metadata: {path}")
+                raise SyncError(f"Invalid {asset_field} path in chapter metadata: {path}")
             if source not in files:
                 continue
             if source in asset_chapters:

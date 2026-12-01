@@ -59,6 +59,26 @@
     "checkin": {
       "description": "开一场课堂签到，投屏二维码与口令",
       "keywords": "签到,点名,考勤,checkin,attendance,二维码"
+    },
+    "tutor": {
+      "description": "课程知识库索引与学生 AI 答疑洞察",
+      "keywords": "AI助教,RAG,答疑,知识库,tutor"
+    },
+    "knowledge": {
+      "description": "知识图谱、先修关系与 60+ 知识点文档导出",
+      "keywords": "知识图谱,知识点,先修,导出,knowledge"
+    },
+    "course_sync": {
+      "description": "从 Git 课程仓库或 ZIP 压缩包预览并同步章节内容",
+      "keywords": "Git同步,课程同步,idsr-course,ZIP,sync"
+    },
+    "cases": {
+      "description": "制造业 AI 案例库、数据集与实验入口管理",
+      "keywords": "案例库,数据集,Notebook,制造业AI,cases"
+    },
+    "analytics": {
+      "description": "自建课程学情驾驶舱与飞书多维表格/通知联动",
+      "keywords": "学情驾驶舱,看板,飞书,多维表格,analytics"
     }
   },
   "common": {
@@ -507,6 +527,26 @@
         "rate_limited": "提交太频繁，等一秒再试。",
         "unknown": "签到失败，请重试。"
       }
+    },
+    "tutor": {
+      "title": "课程 AI 助教",
+      "description": "维护课程 RAG 知识库，查看学生高频提问与答疑反馈"
+    },
+    "knowledge": {
+      "title": "知识图谱",
+      "description": "构建课程知识点网络与先修关系，一键导出交付说明文档"
+    },
+    "course_sync": {
+      "title": "Git 课程同步",
+      "description": "对接课程 Git 仓库或 ZIP 包，树形预览后一键同步章节与活动"
+    },
+    "cases": {
+      "title": "工程案例库",
+      "description": "管理制造业 AI 教学案例、数据集、代码仓与在线实验入口"
+    },
+    "analytics": {
+      "title": "学情驾驶舱",
+      "description": "实时查看课程活跃度、完成率、预警学生，并联动飞书同步与通知"
     }
   },
   "campus_media": {

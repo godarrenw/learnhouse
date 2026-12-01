@@ -32,6 +32,12 @@ SUBMODULES: Sequence[Union[str, Tuple[str, str]]] = [
     ("checkin", "/checkin"),
     ("assign_attachments", "/assign-attachments"),
     "media_sign",
+    ("tutor", "/tutor"),
+    ("knowledge", "/knowledge"),
+    ("course_sync", "/course-sync"),
+    ("cases", "/cases"),
+    ("analytics", "/analytics"),
+    "avatar_host",
 ]
 
 ext_router = APIRouter()

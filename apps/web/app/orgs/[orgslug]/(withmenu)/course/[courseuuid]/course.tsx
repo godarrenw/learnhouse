@@ -35,6 +35,9 @@ import CheckinBanner from '@components/SysuCheckin/CheckinBanner'
 /* --- SYSU-SAM --- */
 import CourseHeroBanner, { type CourseSection, type CourseSectionSlots } from '@components/SysuStudent/Layout/CourseHeroBanner'
 import { buildCourseNavigation, findCourseRun } from '@components/SysuStudent/Layout/courseNavigation'
+import KnowledgeGraphView from '@components/SysuStudent/KnowledgeGraph/KnowledgeGraphView'
+import CaseLibraryView from '@components/SysuStudent/Cases/CaseLibraryView'
+import StudentTutorDrawer from '@components/SysuStudent/Tutor/StudentTutorDrawer'
 
 interface CourseClientProps {
   courseuuid: string
@@ -403,11 +406,14 @@ const CourseClient = (props: CourseClientProps) => {
 
             {/* --- SYSU-SAM --- */}
             <div id={sectionId} className="scroll-mt-24 w-full my-5 mb-10">
-              {section !== 'directory' && (
-                props.sectionSlots?.[section] ?? (
-                  <p className="rounded-lg border border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-700">
-                    {(i18n.resolvedLanguage || i18n.language || '').startsWith('zh') ? '此栏目暂未开放。' : 'This section is not available yet.'}
-                  </p>
+              {section === 'knowledgeGraph' && (
+                props.sectionSlots?.knowledgeGraph ?? (
+                  <KnowledgeGraphView courseUuid={course.course_uuid} orgSlug={orgslug} />
+                )
+              )}
+              {section === 'engineeringCases' && (
+                props.sectionSlots?.engineeringCases ?? (
+                  <CaseLibraryView courseUuid={course.course_uuid} />
                 )
               )}
               <h2 hidden={section !== 'directory'} className="py-5 text-xl md:text-2xl font-bold">{t('courses.course_lessons')}</h2>
@@ -751,6 +757,10 @@ const CourseClient = (props: CourseClientProps) => {
           {isMobile && (
             <CourseActionsMobile courseuuid={courseuuid} orgslug={orgslug} course={course} trailData={trailData} />
           )}
+
+          {/* --- SYSU-SAM: 课程级 RAG AI 助教 --- */}
+          <StudentTutorDrawer courseUuid={course.course_uuid} courseName={course.name} />
+          {/* --- /SYSU-SAM --- */}
         </>
       )}
     </>
