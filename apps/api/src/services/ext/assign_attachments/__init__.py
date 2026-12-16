@@ -26,7 +26,7 @@ from urllib.parse import quote
 from uuid import uuid4
 
 from fastapi import HTTPException, Request, Response, UploadFile, status
-from sqlmodel import select, update
+from sqlmodel import col, select, update
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from src.db.courses.activities import Activity
@@ -236,8 +236,8 @@ async def _attachments_of(
                 select(AssignmentAttachment)
                 .where(AssignmentAttachment.assignment_id == assignment_id)
                 .order_by(
-                    AssignmentAttachment.position.asc(),  # type: ignore[union-attr]
-                    AssignmentAttachment.id.asc(),  # type: ignore[union-attr]
+                    col(AssignmentAttachment.position).asc(),
+                    col(AssignmentAttachment.id).asc(),
                 )
             )
         ).scalars().all()
@@ -292,14 +292,14 @@ async def list_attachments(
     这门课，但作业还没放出来，附件也不该提前暴露。
     """
     assignment = await _get_assignment_or_404(assignment_uuid, db_session)
-    _, course, _ = await _context_of(db_session, assignment)
+    activity, course, _ = await _context_of(db_session, assignment)
 
     await authorize_assignment_access(
         request, db_session, current_user, course.course_uuid, AccessAction.READ
     )
 
     if not await _is_instructor(request, current_user, course, db_session):
-        if not assignment.published:
+        if not (assignment.published or activity.published):
             return []
 
     rows = await _attachments_of(assignment.id or 0, db_session)
@@ -324,7 +324,7 @@ async def download_attachment(
     )
 
     if not await _is_instructor(request, current_user, course, db_session):
-        if not assignment.published:
+        if not (assignment.published or activity.published):
             # 不告诉学生「有附件但你不能下」，直接当作不存在
             raise _error(
                 status.HTTP_404_NOT_FOUND,

@@ -65,6 +65,9 @@ def headers(user):
 
 @pytest.fixture
 async def assignment(db, org, course, chapter, activity, admin_user, regular_user):
+    activity.published = False
+    db.add(activity)
+    await db.commit()
     return await _make_assignment(db, org, course, chapter, activity, published=False)
 
 

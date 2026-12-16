@@ -318,6 +318,9 @@ async def test_student_cannot_see_unpublished_assignment(
     db, org, course, chapter, activity, admin_user, regular_user, mock_request,
     isolated_content,
 ):
+    activity.published = False
+    db.add(activity)
+    await db.commit()
     assignment = await _make_assignment(
         db, org, course, chapter, activity, published=False
     )
@@ -356,6 +359,9 @@ async def test_student_can_list_and_download_after_publish(
     db, org, course, chapter, activity, admin_user, regular_user, mock_request,
     isolated_content,
 ):
+    activity.published = False
+    db.add(activity)
+    await db.commit()
     assignment = await _make_assignment(
         db, org, course, chapter, activity, published=False
     )
@@ -378,10 +384,34 @@ async def test_student_can_list_and_download_after_publish(
     )
     assert response.body == PDF_BYTES
     assert response.media_type == "application/pdf"
+
+
+async def test_student_can_see_attachments_when_activity_published_only(
+    db, org, course, chapter, activity, admin_user, regular_user, mock_request,
+    isolated_content,
+):
+    """课程大纲里发布活动时只改 Activity.published，不改 Assignment.published；学生仍应可见。"""
+    assert activity.published is True
+    assignment = await _make_assignment(
+        db, org, course, chapter, activity, published=False
+    )
+    read = await upload_attachment(
+        mock_request, db, admin_user, assignment.assignment_uuid, pdf_upload("第8章作业.pdf")
+    )
+
+    rows = await list_attachments(
+        mock_request, db, regular_user, assignment.assignment_uuid
+    )
+    assert [r.original_name for r in rows] == ["第8章作业.pdf"]
+
+    response = await download_attachment(
+        mock_request, db, regular_user, read.attachment_uuid
+    )
+    assert response.body == PDF_BYTES
     assert response.headers["x-content-type-options"] == "nosniff"
     disposition = response.headers["content-disposition"]
     assert "filename*=UTF-8''" in disposition
-    assert quote("第三章作业.pdf", safe="") in disposition
+    assert quote("第8章作业.pdf", safe="") in disposition
 
 
 # ---------------------------------------------------------------------------

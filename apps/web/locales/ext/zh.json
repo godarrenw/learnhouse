@@ -21,7 +21,10 @@
     "delete_confirm": "「{{name}}」会从这份作业里删除，学生将无法再下载。这一步不能撤销。",
     "delete_success": "附件已删除",
     "delete_error": "删除失败，请重试",
-    "download_error": "下载失败，请重试"
+    "download_error": "下载失败，请重试",
+    "load_error": "作业题目加载失败，请重试",
+    "retry": "重试",
+    "retrying": "重试中..."
   },
   "overview": {
     "title": "教学工具",

@@ -2,8 +2,8 @@
 /**
  * 「作业题目」附件卡片（学生端 + 批改页只读）。
  *
- * 学生打开作业就能下载，不受参考答案揭晓规则限制。没有附件、未登录、
- * 或者请求失败时返回 null —— 附件这块不能把错误抛到作业页面上。
+ * 学生打开作业就能下载，不受参考答案揭晓规则限制。没有附件时返回 null；
+ * 请求失败时自动重试并展示可重试提示，避免静默吞错导致学生误以为没有附件。
  */
 import React from 'react'
 import toast from 'react-hot-toast'
@@ -30,18 +30,55 @@ export default function AttachmentsCard({ assignmentUuid }: Props) {
   const { t } = useTranslation()
   const session = useLHSession() as any
   const accessToken = session?.data?.tokens?.access_token
+  const sessionStatus = session?.status
 
   const [downloading, setDownloading] = React.useState<string | null>(null)
-  const { data, isError } = useQuery({
+  const { data, isError, isFetching, refetch } = useQuery({
     queryKey: queryKeys.ext.assignAttachments.list(assignmentUuid ?? ''),
     queryFn: () => listAssignmentAttachments(assignmentUuid as string, accessToken),
-    enabled: !!assignmentUuid && !!accessToken,
-    retry: false,
+    enabled: !!assignmentUuid && (!!accessToken || sessionStatus === 'authenticated'),
+    retry: (failureCount, error: any) => {
+      if (error?.status === 403 || error?.status === 404) return false
+      return failureCount < 2
+    },
     staleTime: 30_000,
   })
 
+  // If the initial request failed (e.g. 401 right before token refresh),
+  // automatically refetch once a fresh access token arrives.
+  React.useEffect(() => {
+    if (isError && assignmentUuid && accessToken) {
+      void refetch()
+    }
+  }, [accessToken, assignmentUuid, isError, refetch])
+
+  if (isError) {
+    return (
+      <div className="flex items-center justify-between gap-3 p-4 md:px-6 rounded-md bg-amber-50/60 border border-amber-200/70 nice-shadow">
+        <div className="flex items-center gap-2 text-amber-800 min-w-0">
+          <Paperclip size={16} className="flex-none text-amber-600" />
+          <span className="text-xs font-medium">
+            {t('ext.assign_attachments.load_error', {
+              defaultValue: '作业题目加载失败，请重试',
+            })}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => void refetch()}
+          disabled={isFetching}
+          className="flex-none px-3 py-1 rounded-md text-xs font-semibold bg-white text-amber-800 border border-amber-200 hover:bg-amber-50 disabled:opacity-50 transition-colors"
+        >
+          {isFetching
+            ? t('ext.assign_attachments.retrying', { defaultValue: '重试中...' })
+            : t('ext.assign_attachments.retry', { defaultValue: '重试' })}
+        </button>
+      </div>
+    )
+  }
+
   const attachments = data ?? []
-  if (isError || attachments.length === 0) return null
+  if (attachments.length === 0) return null
 
   async function download(event: React.MouseEvent, att: AssignmentAttachment) {
     event.preventDefault()

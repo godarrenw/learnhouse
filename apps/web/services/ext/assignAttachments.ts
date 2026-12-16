@@ -47,10 +47,10 @@ export function readAssignmentAttachmentError(data: any): string {
   return ''
 }
 
-/** GET 列表。非本课程老师且作业未发布时后端返回 []。 */
+/** GET 列表。非本课程老师且作业与活动均未发布时后端返回 []。 */
 export async function listAssignmentAttachments(
   assignmentUuid: string,
-  access_token: string
+  access_token?: string
 ): Promise<AssignmentAttachment[]> {
   const data = await apiFetch(
     `${getAPIUrl()}ext/assign-attachments/assignments/${assignmentUuid}`,

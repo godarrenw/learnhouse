@@ -21,7 +21,10 @@
     "delete_confirm": "\"{{name}}\" will be removed from this assignment and learners will no longer be able to download it. This can't be undone.",
     "delete_success": "Attachment deleted",
     "delete_error": "Couldn't delete the attachment. Please try again.",
-    "download_error": "Download failed. Please try again."
+    "download_error": "Download failed. Please try again.",
+    "load_error": "Couldn't load assignment materials. Please try again.",
+    "retry": "Retry",
+    "retrying": "Retrying..."
   },
   "overview": {
     "title": "Teaching Tools",
